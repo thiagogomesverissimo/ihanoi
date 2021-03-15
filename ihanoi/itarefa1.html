@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!--
+
+iHanói
+http://www.usp.br/line
+
+Uso: localhost/ihanoi/index.html?n=3&lang=pt
+@TODO ainda nao implementado multi-lingua
+
+@AUTHOR Leônidas de Oliveira Brandão
+v0.5: 2020/11/23
+v0.1: 2020/07/28
+
+-->
+
+<html  dir="ltr" lang="pt-br" xml:lang="pt-br">
+<head>
+  <title>Protótipo para uso de iMA - com iHanóiL</title>
+  <link rel="stylesheet" href="css/ihanoi_style.css" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="keywords" content="moodle, Testes iMA HTML" />
+</head>
+
+<body >
+
+<h4>Testar iHanói como <b title="Módulo de Aprendizagem interativa na Internet">iMA</b></h4>
+<p>
+Esta página simula a visão do aprendiz usando o pacote <a href="" title="página principal do projeto iTarefa">iTarefa</a>.
+O professor poderia posteriormente examinar a
+<a href="itarefa2.html" title="veja simulação do envio">tarefa enviada pelo aprendiz</a>.
+</p>
+
+<p>
+<strong>Enunciado:</strong>&nbsp; Resolver o problema das Torres de Hanói com 2 discos.<br/>
+Necessário mover todos os discos da haste A para a haste C com mínimo número de movimentos.<br/>
+<strong>Atividade independente</strong><br/>
+<strong>Número de tentativas:</strong>&nbsp;ilimitada&nbsp;&nbsp;&nbsp;<strong>Nota da atividade</strong>&nbsp;0</p>
+
+<div class="box generalbox py-3">
+<!-- script estava aqui!!! -->
+
+<center>
+
+<form name='formEnvio' id='formEnvio' onsubmit="return false;">
+<!-- se fosse efetivamente enviar para servidor Moodle/iTarefa
+     method='post' enctype='multipart/form-data'
+     action ='http://localhost/saw/mod/iassign/view.php?action=get_answer&id=18612&iassign_current=5425&userid_iassign=3'
+-->
+
+<script>function full_screen() {
+  if('fullscreenEnabled' in document || 'webkitFullscreenEnabled' in document || 'mozFullScreenEnabled' in document || 'msFullscreenEnabled' in document) {
+    if(document.fullscreenEnabled || document.webkitFullscreenEnabled || document.mozFullScreenEnabled || document.msFullscreenEnabled) {
+      var element = document.getElementsByName('iLM').item(0);
+      //requestFullscreen is used to display an element in full screen mode.
+      if('requestFullscreen' in element) {
+        element.requestFullscreen();
+      } 
+      else if ('webkitRequestFullscreen' in element) {
+        element.webkitRequestFullscreen();
+      } 
+      else if ('mozRequestFullScreen' in element) {
+        element.mozRequestFullScreen();
+      } 
+      else if ('msRequestFullscreen' in element) {
+        element.msRequestFullscreen();
+      }
+    }
+  } else {
+    //$('.expand_button').addClass('disabled');
+  }
+  }
+</script>
+  <div style='width: 1100px;text-align: right;'>
+  <div onClick='full_screen()' style='color: blue; cursor: pointer; display: contents;'>Tela cheia</div>
+  </div>
+  <iframe frameborder="0" name="iLM"
+          src="ihanoi.html?1=1&iLM_PARAM_AssignmentURL=true&iLM_PARAM_Assignment=http%3A%2F%2Flocalhost%2Fihanoi%2Fexer2.ihn&iLM_PARAM_SendAnswer=false&lang=pt"
+          style="width: 1100px; height: 500px;"  id="iLM">
+  <!--
+  src="ihanoi.html?1=1&iLM_PARAM_AssignmentURL=true&iLM_PARAM_Assignment=http%3A%2F%2Fmilanesa.ime.usp.br%2Fihanoi%2Fexer2.ihn&iLM_PARAM_SendAnswer=false&lang=pt"
+  src="index.html?1=1&iLM_PARAM_AssignmentURL=true&iLM_PARAM_Assignment=http%3A%2F%2Flocalhost%2Fihanoi%2Fexer2.ihn&iLM_PARAM_SendAnswer=false&lang=pt"
+  src="index.html?1=1&iLM_PARAM_AssignmentURL=true&iLM_PARAM_Assignment=&iLM_PARAM_SendAnswer=false&lang=pt"
+  exer2_solucao.ihn
+  exer2.ihn
+  -->
+</iframe>
+  <script type='text/javascript'>
+  //<![CDATA[
+  var strAnswer = '';
+  var evaluationResult = '';
+  var comment = '';
+
+  //D x alert('./mod/iassign/ilm_handlers/html5.php: 1 window.frames.iLM.getEvaluation=' + window.frames.iLM.getEvaluation); // sem efeito!
+  //D x alert('./mod/iassign/ilm_handlers/html5.php: 1 window.frames.iLM.getEvaluation=' + window.frames.iLM.getEvaluation()); // sem efeito!  
+  // alert('./mod/iassign/ilm_handlers/html5.php: 1 window.frames[0].getEvaluation=' + window.frames[0].getEvaluation()); // sem efeito!  
+
+
+  // Ao clicar no botao "Enviar solucao" cai aqui
+  function jsAnalyseAnswer () {
+    // iVProgH5 will call function 'getEvaluationCallback(...)': /var/www/html/ivprogh5/js/services.js
+    // 'getEvaluation()' calls 'js/services.js : endTest function(index)' that calls 'getEvaluationCallback(apro/100);'
+    // sumEval = getSummation(); alert('mod/iassign/ilm/ifractions_5/index.html: sumEval = ' + sumEval);
+    //CUIDADO 2017/11/22 - usar 'window.frames.iLM' resultava neste ponto 'TypeError: window.frames.iLM.getEvaluation is not a function'
+    //CUIDADO resp = window.frames.iLM.getEvaluation();
+    resp = window.frames[0].getEvaluation(); // pegar diretamente a primeira janela (nao pode haver outra!)
+    alert("Resultado da avaliação automática: nota=" + resp + " (dentre 0 e 1)");
+
+    if (resp == 'undefined') // in './mod/iassign/ilm/ivprog-html/js/services.js'; './mod/iassign/ilm/ivprog-html/main.html'
+      return false;
+
+    return false;
+    }
+
+  // ./mod/iassign/ilm/ivprog-html/js/services.js : call this to define the variable 'evaluationResult'
+  function getEvaluationCallback (evaluation) {
+    evaluationResult = evaluation;
+    //leo 2017/11/22 strAnswer = window.frames.iLM.getAnswer();
+    strAnswer = window.frames[0].getAnswer();
+    // alert('getEvaluationCallback(...)' + evaluation + ', strAnswer=' + strAnswer);
+    comment = document.formEnvio.submission_comment.value;
+    //leo alert('getEvaluationCallback: enviando evaluationResult=' + evaluation + ', strAnswer=' + strAnswer);
+
+    //leo
+    if ((strAnswer==null || strAnswer=='' || strAnswer==-1) && (comment==null || comment=='')) { // undefined
+      alert('Atividade enviada sem conteúdo.'); // 'Activity sent without content.'
+      return false; // error...
+      }
+    else {
+      document.formEnvio.iLM_PARAM_ArchiveContent.value = strAnswer;
+      document.formEnvio.iLM_PARAM_ActivityEvaluation.value = evaluationResult;
+      document.formEnvio.iLM_PARAM_RealGrade.value = evaluation;
+      //D alert(strAnswer);
+      document.formEnvio.submit();
+      return true; // success
+      }
+     }
+
+  // ./mod/iassign/ilm/
+  function getConstruction () {
+     strAnswer = window.frames[0].getAnswer();
+     alert("Movimentos realizados até agora (no formato iHanói):\n" + strAnswer);
+     return true;
+     }
+  //]]>
+  </script>
+
+ <input type='hidden' name='iLM_PARAM_ArchiveContent' value=''>
+ <input type='hidden' name='iLM_PARAM_ActivityEvaluation' value=''>
+ <input type='hidden' name='iLM_PARAM_RealGrade' value=''>
+ <input type='hidden' name='submission_comment'>
+  <!-- load button -->
+  <!-- input type=button value='Enviar solução'
+       onClick='javascript:window.jsAnalyseAnswer();' title='Clique aqui para enviar sua resposta' -->
+<p>
+  <button value='Avaliar solução' onClick='javascript:window.jsAnalyseAnswer();'
+          title='Clique aqui para avaliar/enviar sua resposta' />Avaliar</button>
+  &nbsp;&nbsp;
+  <button value='Examinr solução' onClick='javascript:window.getConstruction();'
+          title='Clique aqui para avaliar/enviar sua resposta' />Examinar</button>
+</p>
+</center>
+<p>
+  Um <b title="Módulo Interativo de Aprendizagem">iMA</b> pode ser integrado ao
+  <a href="https://moodle.org/" title="página princial do gerenciador de cursos de código livre Moodle">Moodle</a>
+  por meio de nosso pacote livre
+  <a href="https://moodle.org/plugins/index.php?q=iassign" title="página do iTarefa na área do Moodle - versão desatualizada">iTarefa</a>.
+  <br/>
+  Porém, até submetermos a última versão que permite integração de <i>iMA</i> codificados em <i>JavaScript</i>, por favor, 
+  utilize a 
+  <a href="http://www.matematica.br/ia" title="página oficial do iTarefa">versão disponível no iMática</a>.
+</p>
+
+
+</form>
+</center>
+
+<hr/>
+
+<div class="foot">
+<a href="http://www.usp.br/line" title="página do LInE">Laboratório de Informática na Educação (LInE)</a><br/>
+<a href="http://www.matematica.br/ihanoi" title="página do iHanói no iMática">iHanói/iMática</a><br/>
+</div>
+
+
+</body>
+</html>

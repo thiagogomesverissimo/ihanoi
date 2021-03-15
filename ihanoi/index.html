@@ -1,0 +1,247 @@
+<!-- Diretorio: programas/hanoi -->
+
+<!--
+
+ http://www.matematica.br
+
+ O material desta pagina pode ser livremente impresso e utilizado, nao podendo
+ ser copiado sem citar o endereco original do material.
+ Coordenacao: Prof. Dr. Leo^nidas de Oliveira Branda~o - www.ime.usp.br/~leo
+  ____  ______         _ _ ___ ___ 
+ | |  \/  |  _|  ---  | | |  _| _ |
+ | |      |  _| |   | | | |_  |  _|
+ |_|_|\/|_|___|  ---  |___|___|_|  
+ 
+-->
+
+<html>
+<head>
+<title>Torres de Han&oacute;i - iM&aacute;tica </title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta charset="utf-8">
+<META name="Author" content="Leônidas de Oliveira Brand&atilde;o - leo@ime.usp.br">
+<META name="description" content="iMatica: paginas de Matematica na Internet,
+      sua Matematica interativa, hist&otilde;ria da Matematica, material didatico,
+      problemas Matematicos, curiosidades, programas gratuitos, download"> 
+<META name="keywords" content=" hist&otilde;ria da Matematica, material didatico,
+      problemas Matematicos, curiosidades, programas gratuitos, download">
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="ihanoi.css"> 
+
+<script language="JavaScript">
+<!--
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+
+function MM_preloadImages() { //v3.0
+ var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+ var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+ if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+
+function MM_findObj(n, d) { //v4.0
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+  d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+  if(!x && document.getElementById) x=document.getElementById(n); return x;
+}
+
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+  if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+//-->
+</script>
+</head>
+
+<body topmargin="5" leftmargin="0" marginheight="5" bgcolor="#FFFFFF" text="#000000"
+      background="../../imagens/bg-fundo9.gif">
+
+<table hspace=0 width="100%" border="0" cellpadding="0" cellspacing="0">
+ <tr>
+ <td width="100"><img src="../../imagens/white100.gif"></td>
+ <td  align=center>
+ <table width="550" border="0" cellpadding="0" cellspacing="0">
+ <tr>
+   <td>
+   <div align=center><a href="../../"><img src="../../imagens/logo1_31.gif" border="0"></a><br/>
+     <a href="../../"><img src="../../imagens/logob1_2.gif" width="400" height="33" border="0"></a> 
+   </div>
+  <div align=right><b><font color="#0099FF" size="+1">www.matematica.br</font></b></div> </td>
+ </tr>
+ </table></td></tr>
+</table>
+
+<!-- cabecalho--------------------------------------------------------->
+
+<font face="Arial, Helvetica, sans-serif">
+
+<center>
+  <h2><b> <font color=#0066ff>Torres de Han&oacute;i</font> </b></h2>
+</center>
+
+<center>
+[ <a href="#ihanoi">ihanoi</a> | <a href="#lenda">lenda</a> | <a href="#jogar">jogar</a> |
+  <a href="#descarregar" title="fazer uma c&otilde;pia do iHan&oacute;i para uso local">download</a>]
+</center>
+
+
+<center>
+
+<table width="1100">
+ <tr><td class="titulo" colspan="2"><a name="objetivo"></a><b>Objetivo</b></td></tr>
+ <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+  <td><font color=#000f0f face="Arial,Helvetica"> Mover todos os discos 
+    da haste A para a haste C, utilizando o menor n&uacute;mero poss&iacute;vel de movimentos, 
+    respeitando-se as regras abaixo.</font></td>
+ </tr>
+
+  <tr><td class="titulo" colspan="2"><a name="regras"></a><b>Regras</b></td></tr>
+  <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+   <td><font face="Arial,Helvetica" color=#000f0f>
+    <ol>
+      <li> um disco maior n&atilde;o pode ser colocado sobre um disco menor;
+      <li> pode-se mover um &uacute;nico disco por vez;
+      <li> um disco deve estar sempre numa das tr&ecirc;s hastes, ou em movimento.
+    </ol>
+    </font></td></tr>
+
+  <tr><td class="titulo" colspan="2"><a name="jogar"></a><b>Como jogar</b></td></tr>
+  <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+  <td><font face="Arial,Helvetica" color=#000f0f>
+    <ol>
+      <li>Para mover o menor disco (no topo) de uma haste "clique" sobre essa haste de <b>origem</b>, depois "clique" sobre a haste de <b>destino</b>.<br/>
+          Por exemplo, se desejar mover o disco (no topo) da haste B para (o topo da) haste C, clique primeiro em B e depois em C.
+      <li>Para alterar o n&uacute;mero de disco, "clique" sobre o bot&atilde;o desejado
+          (<tt>1 disco</tt> para um único disco, <tt>2 discos</tt> para dois discos e assim por diante).
+      <li>Para recome&ccedil;ar o <i>jogo</i>, clique no bot&atilde;o <i>Reiniciar</i>.
+      <li>Para rever os movimentos, "clique" sobre o botão <i>Rever</i> (é necessário ter havido algum movimento).
+    </ol>
+    </font></td>
+  </tr>
+  </table>
+
+
+  <!-- Quadro com o HTML que devera' carregar o iHanoi -->
+  <iframe frameborder="0" name="iLM" src="index_ihanoi.html" style="width: 1140px; height: 540px;"  id="iLM"></iframe>
+
+
+  <table width="1100">
+  <tr><td class="titulo" colspan="2"><a name="lenda"></a><b>Lenda</b></td></tr>
+  <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+  <td><font color=#000f0f face="Arial,Helvetica"> O problema das Torres 
+    de Han&oacute;i foi inicialmente proposta pelo matem&aacute;tico franc&ecirc;s Edouard Lucas, 
+    em 1883. Lucas elaborou para seu "invento" uma lenda curiosa sobre uma 
+    torre muito grande, a Torre de Brama, que foi criada no in&iacute;cio dos tempos, 
+    com tr&ecirc;s hastes contendo 64 discos conc&ecirc;ntricos. O criador do universo 
+    tamb&eacute;m gerou uma comunidade de monges cuja &uacute;nica atividade seria mover 
+    os discos da haste original ("A") para uma de destino ("C"). e estabeleceu 
+    o mundo acabaria quando os monges terminassem sua tarefa. Por&eacute;m, os 
+    monges deveriam respeitar tr&ecirc;s regras na sua tarefa:
+    <ol>
+      <li> nunca colocar um disco maior sobre um disco menor; 
+      <li> pode-se mover um &uacute;nico disco por vez;
+      <li> nunca colocar um disco noutro lugar que n&atilde;o numa 
+        das tr&ecirc;s hastes.
+    </ol>
+    Assim, sua tarefa &eacute; encontrar a regra de movimenta&ccedil;&atilde;o 
+    &otilde;tima (que atinja o objetivo com um n&uacute;mero m&iacute;nimo de movimentos) e com 
+    isso estimar quanto tempo ainda nos resta!! <br/>
+    Suponha que cada disco leve 1 segundo para ser movido. Tente encontrar 
+    uma f&otilde;rmula que, dado "n" devolva o n&uacute;mero m&iacute;nimo de movimentos para 
+    "n" discos. </font></td>
+  </tr>
+
+  <tr><td class="titulo" colspan="2"><a name="descarregar"></a>
+    <b>Interessado em contribuir com o desenvolvimento (ou personalizar uma vers&atilde;o para voc&ecirc;)?</b></td></tr>
+  <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;</td>  
+   <td><font color=#000f0f face="Arial,Helvetica">
+    <!--
+    Basta pegar o c&oacute;digo fonte em no servidor <a href="http://200.144.254.107/git/bernardo/iHanoi" title="seguir para o repositorio com o iHanoi HTML5">GIT</a><br/>
+    -->
+    Essa versão do <b>iHanói</b> foi desenvolvida em <i>JavaScript</i> puro (sem apoio de arcabouços) para ilustrar os
+    <b>Módulos de Aprendizagem interativa (iMA)</b>.
+    <br/>
+    Um <i>iMA</i> pode ser integrado ao <i>Moodle</i>, se desejar conferir como, 
+    <a href="ima.html" title="clique aqui para examinar o que é um iMA">por favor clique aqui</a>.
+    <br/>&nbsp;<br/>
+    Para pegar uma cópia completa do <b>iHanói</b> (incluindo estas páginas),
+    <a href="ihanoi_modelo_ima.tgz" title="cópia completa do iHanói">"clique" nesse apontador</a>.
+    <br/>&nbsp;<br/>
+    Para examinar outros sistemas educacionais livres desenvolvidos no <a href="http://www.usp.br/line" title="para ir para pagina inicial do LInE (Laboratorio de Inoformatica na Educacao)">LInE</a>.
+    <br/>
+    <b>Software livre, dados privados</b>.
+    <br/>&nbsp;<br/>
+    <a href="http://www.usp.br/~leo" title="página Leônidas O. Brandão">Prof. Leônidas de Oliveira Brandão</a><br/>
+    <a href="http://www.usp.br/line" title="página do LInE">Laboratório de Informática na Educação (LInE)</a><br/>
+  </td>
+  </tr>
+
+</table>
+
+<br/>&nbsp;</br>
+
+<!--
+<table>
+ <tr>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+  <td><font face="Arial,Helvetica" color=#000f0f>
+     Se no topo direito do iHan&oacute;i n&atilde;o entrar uma lista para selecionar n&uacute;mero de
+     discos (em alguns navegadores de Windows n&atilde;o esta funcionando), use aqui:
+     <a href="ihanoi1.html">1 discos</a> - <a href="ihanoi2.html">2 discos</a> - 
+     <a href="ihanoi3.html">3 discos</a> - <a href="ihanoi4.html">4 discos</a> - 
+     <a href="ihanoi5.html">5 discos</a> - <a href="ihanoi6.html">6 discos</a> - 
+     <a href="ihanoi7.html">7 discos</a></font></td>
+ </tr>
+ <tr>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+  <td><br/><table>
+    <tr><td class="menor2" colspan="2">Vers&atilde;o atual:</td><td class="menor2">&nbsp; 0.1&nbsp; (primeira vers&aacute;o HTML5)</td></tr>
+    <tr><td class="menor2">23/03/2011 &nbsp; </td><td class="menor2">&nbsp; 2.4 &nbsp; </td>
+  <td class="menor2"><i>acertos no gerenciador de movimentos automaticos; acerto erro ao abrir janela Sobre</i></td></tr>
+    <tr><td class="menor2">10/03/2011 &nbsp; </td><td class="menor2">&nbsp; 2.3 &nbsp; </td>
+  <td class="menor2"><i>aparecer escolha de n&uacute;mero de discos em HTML, junto com bot&atilde;o para mover automaticamente</i></td></tr>
+    <tr><td class="menor2">08/03/2011 &nbsp;</td><td class="menor2">&nbsp; 2.2&nbsp; </td>
+  <td class="menor2"><i>alterada escolha de n&uacute;mero de discos</i>; internacionaliza&ccedil;&atilde;o e melhoria de algumas mensagens</td></tr>
+    <tr><td class="menor2">19/05/2008 &nbsp;</td><td class="menor2">&nbsp; 2.0&nbsp; </td>
+  <td class="menor2"><i>desfazer &uacute;ltimo movimento</i>; <i>rever todos os movimentos</i>; internacionaliza&ccedil;&atilde;o; melhoria de mensagens</td></tr>
+  </table></td>
+ </tr>
+</table>
+-->
+</p>
+
+</center>
+
+<!-----------------------Rodape---------------------------------------->
+
+<center>
+<table width=750>
+ <tr><td width="100" valign="bottom">
+  <div align="left"><a href="../index.html"><img src="../../imagens/setaE.gif" width="30" height="18" border="0"></a><br/>
+       <font face="Arial,Helvetica"><strong>voltar</strong></font></div></td>
+<td align=center>
+<br/>
+<table width=550 border=0 cellspacing=0 cellpadding=0>
+  <tr>
+    <td align=center><a href="../../cursos.html"><img src="../../imagens/L1.gif" border="0"></a></td>
+    <td align=center><a href="../index.html"><img src="../../imagens/L2.gif" border="0"></a></td>
+    <td align=center ><a href="../../problemas/index.html"><img src="../../imagens/L3.gif" border="0"></a></td>
+    <td align=center><a href="../../programas/index.html"><img src="../../imagens/L5.gif" border="0"></a></td>
+  </tr>
+  <tr> 
+    <td colspan=5 align=center><img src="../../imagens/Blue.jpg" width="550" height=3></td>
+  </tr>
+  </table>
+   <table width=650 border=0 cellspacing=0 cellpadding=0>
+    <tr> 
+    <td colspan=2 align=left><a href="http://www.usp.br"><img src="../../imagens/L6.gif" border="0"></a></td>
+    <td colspan=3 align=right><a href="http://www.ime.usp.br"><img src="../../imagens/L7.gif" border="0"></a></td>
+  </tr>
+  </table>
+</td></tr></table>
+</center>
+</body>
+</html>
