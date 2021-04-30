@@ -33,12 +33,10 @@ v0: 2020/07/28
 <img id="disco4" style="display:none;" src="img/disk5.png" />
 <img id="disco5" style="display:none;" src="img/disk6.png" />
 
-<!-- Carregar codigos JavaScript -->
-<script src="js/ihanoi.js"></script><!-- Carregar codigo do iMA iHanoi - JavaScript -->
-<script src="js/integration-functions.js"></script><!-- integrador do iMA como o iTarefa/Moodle - JavaScript -->
-
 <!-- Botoes auxiliares para iHanoir: redefinir, rever, 1 disco, ... -->
+<!--
 <div class="fundoBotao tableBotoes">
+
  <div class="tableBotoes-celula tableBotoes-tar">
  <button id="reiniciar"  class="classeBotao classeBotaoR" title="Reiniciar as configurações" onclick="reiniciar();">Reiniciar</button> &nbsp;
  <button id="rever"      class="classeBotao classeBotaoR" title="Rever os movimentos" 	  	onclick="rever();"	  >Resolver </button> &nbsp;
@@ -50,9 +48,17 @@ v0: 2020/07/28
  <button id="disco4" class="classeBotao classeBotao4" title="Apenas 4 discos" onclick="reiniciar(4);">4 discos</button> &nbsp;
  <button id="disco5" class="classeBotao classeBotao5" title="Apenas 5 discos" onclick="reiniciar(5);">5 discos</button> &nbsp;
  <button id="disco6" class="classeBotao classeBotao6" title="Apenas 6 discos" onclick="reiniciar(6);">6 discos</button> &nbsp;
- <!--TODO: Resolver torre com 6 discos gera erro de renderiazação-->
  </div>
 </div>
+-->
+
+<canvas id="canvas1" width="1100" height="530" style="position: absolute; z-index: 0">
+</canvas>
+<div id="botoes" width="11000" height="530" style="position: absolute; z-index: 1"></div>
+
+<!-- Carregar codigos JavaScript -->
+<script src="js/ihanoi.js"></script><!-- Carregar codigo do iMA iHanoi - JavaScript -->
+<script src="js/integration-functions.js"></script><!-- integrador do iMA como o iTarefa/Moodle - JavaScript -->
 
 </body>
 </html>
