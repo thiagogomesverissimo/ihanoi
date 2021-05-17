@@ -267,7 +267,7 @@ function reiniciar (nD) {
     }
   topoHasteA = nDiscos-1;
   topoHasteB = topoHasteC = -1;
-  for (i=0; i<nDiscos; i++) { // >
+  for (i=0; i<=nDiscos; i++) { // >
     matHastes[1][i] = -1;
     matHastes[2][i] = -1;
     }
