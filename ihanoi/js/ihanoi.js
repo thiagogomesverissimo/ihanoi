@@ -657,6 +657,8 @@ function resolveAutomatico (n, origem, destino, aux) {
 // Verifica posicao dos discos e chama a funcao recursiva
 function preparaAutomatico ()
 {
+  indiceMovimento = 0;
+  mov = []; 
   reiniciar(nDiscos); //formula nao funciona caso os discos estejam desorganizados
   resolveAutomatico(nDiscos, 0, 2 ,1);
   max = mov.length - 1;
