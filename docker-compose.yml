@@ -1,8 +1,8 @@
-# Teste local:  docker compose up  ->  http://localhost:8081
+# Teste local:  docker compose up  ->  http://localhost:8080
 services:
   ihanoi:
     image: nginx:alpine
     ports:
-      - "8081:80"
+      - "8080:80"
     volumes:
       - ./ihanoi:/usr/share/nginx/html:ro

@@ -82,7 +82,7 @@ var btnReiniciar="Reiniciar", btnRever="Rever", btnCodigo="Código";
 var altBtnReiniciar="Reiniciar tudo, todos os discos para haste A", altBtnRever="Rever todos os movimentos realizados",
     altBtnCodigo="Examinar o código no formato do iHanói (extensão 'ihn')";
 
-var mensagem0 = "Clique na regiao da haste para selecionar origem, depois destino";
+var mensagem0 = "Arraste o disco para a haste de destino (ou clique na haste de origem e depois na de destino)";
 var mensagem1_1 = "Parabéns! Você conseguiu mover todos os discos com ";
 var mensagem1_2 = " movimentos";
 var mensagem2_1 = "Não é permitido colocar disco maior sobre menor!";
@@ -131,7 +131,11 @@ var max = 0;              // Maximo de movimentos para n discos (2^n) - 1
 
 canvas = document.createElement("canvas");
 context = canvas.getContext("2d");
-canvas.addEventListener("click", clickCanvas); //OK
+canvas.addEventListener("pointerdown", iniciaArraste);
+canvas.addEventListener("pointermove", moveArraste);
+canvas.addEventListener("pointerup", terminaArraste); // sem deslocamento, equivale a clique
+canvas.addEventListener("pointercancel", cancelaArraste);
+canvas.style.touchAction = "none"; // em telas de toque, arrastar disco em vez de rolar a pagina
 
 // Tamanho da area de trabalho iHanoi
 canvas.width = width; canvas.height = height;
@@ -466,20 +470,20 @@ function movaHaste (hi) {
   return 1;
   } // movaHaste(hi)
 
+// Devolve indice da haste na posicao (x,y) do canvas ou -1 se fora das hastes
+function hasteNaPosicao (x, y) {
+  if (y<=30 || y>=440) return -1;
+  if (x>25 && x<=350) return 0;
+  if (x>350 && x<=690) return 1;
+  if (x>690 && x<1030) return 2;
+  return -1;
+  }
+
 // Dispara eventos
 function clickCanvas (mouseEvent) {
-  var posx = mouseEvent.offsetX, posy = mouseEvent.offsetY; // Posicao do "mouse", valores para parametros de '.drawImage(...)'
-  if (posx>25 && posx<350 && posy>30 && posy<440) { // > clicou na haste 1
-    resp = movaHaste(0);
-    }
-  else
-  if (posx>350 && posx<690 && posy>30 && posy<440) { // > clicou na haste 2
-    resp = movaHaste(1);
-    }
-  else
-  if (posx>690 && posx<1030 && posy>30 && posy<440) { // > clicou na haste 3
-    resp = movaHaste(2);
-    }
+  var haste = hasteNaPosicao(mouseEvent.offsetX, mouseEvent.offsetY); // posicao do "mouse"
+  if (haste != -1)
+    movaHaste(haste);
   if (revendo) { // estava revendo movimento mas clicou em haste, entao cancele revisao!
     mensagem = msgReverPare; //  "Estava revendo movimentação, mas ao mover manualmente, a revisão foi finalizada!"
     limparRevisao();
@@ -487,6 +491,74 @@ function clickCanvas (mouseEvent) {
     //sleep(1600); // em 'integration-functions.js'
     }
   }
+
+// Inicio --- Arrastar discos (mouse, toque ou caneta)
+// Se o ponteiro quase nao se mover entre apertar e soltar, trata como "clique" (origem e depois destino)
+var DIST_ARRASTE = 5;  // deslocamento minimo, em pixels, para ser considerado arraste
+var arraste = null;    // { haste, topo, disco, x0, y0, movendo }
+
+function iniciaArraste (ev) {
+  if (!ev.isPrimary || ev.button != 0) return;
+  var haste = hasteNaPosicao(ev.offsetX, ev.offsetY);
+  var topo = haste == -1 ? -1 : pegaTopoHaste(haste);
+  arraste = { haste: haste, topo: topo, disco: topo == -1 ? -1 : matHastes[haste][topo],
+              x0: ev.offsetX, y0: ev.offsetY, movendo: false };
+  canvas.setPointerCapture(ev.pointerId); // continuar recebendo eventos mesmo fora do canvas
+  }
+
+function moveArraste (ev) {
+  if (!ev.isPrimary || arraste == null || arraste.disco == -1) return;
+  var dx = ev.offsetX - arraste.x0, dy = ev.offsetY - arraste.y0;
+  if (!arraste.movendo) {
+    if (Math.abs(dx) < DIST_ARRASTE && Math.abs(dy) < DIST_ARRASTE) return;
+    arraste.movendo = true;
+    clickDe = clickPara = -1; // descarta origem eventualmente selecionada por clique
+    mensagem = "Origem: " + pegaHaste(arraste.haste) + " - Solte o disco na haste destino";
+    }
+  if (!arrasteValido()) { cancelaArraste(); return; }
+  // Desenha tudo sem o disco arrastado e depois o disco sob o ponteiro
+  matHastes[arraste.haste][arraste.topo] = -1;
+  desenhaTudo();
+  matHastes[arraste.haste][arraste.topo] = arraste.disco;
+  context.drawImage(imgDiscos[arraste.disco], [33, 382, 732][arraste.haste] + (5 - arraste.disco)*14 + dx,
+                    posY0 - 40*arraste.topo + dy);
+  }
+
+// O disco ainda esta' no topo da haste? (pode mudar se o modo automatico estiver ativo)
+function arrasteValido () {
+  return pegaTopoHaste(arraste.haste) == arraste.topo && matHastes[arraste.haste][arraste.topo] == arraste.disco;
+  }
+
+function terminaArraste (ev) {
+  if (!ev.isPrimary || arraste == null) return;
+  if (!arraste.movendo) { // foi apenas um clique
+    arraste = null;
+    clickCanvas(ev);
+    return;
+    }
+  var de = arraste.haste;
+  var para = hasteNaPosicao(ev.offsetX, ev.offsetY);
+  if (para == -1 || para == de || !arrasteValido()) { cancelaArraste(); return; }
+  arraste = null;
+  clickDe = de; clickPara = -1;
+  movaHaste(para);
+  if (revendo) { // mover manualmente cancela a revisao
+    mensagem = msgReverPare;
+    limparRevisao();
+    }
+  desenhaTudo(); // em movimento proibido, devolve o disco 'a origem
+  }
+
+function cancelaArraste () {
+  if (arraste == null) return;
+  var movendo = arraste.movendo;
+  arraste = null;
+  if (movendo) {
+    mensagem = mensagem0;
+    desenhaTudo();
+    }
+  }
+// Fim --- Arrastar discos
 
 
 // Desenha um retangulo - modelo de http://jsfiddle.net/vu7dZ/1/
