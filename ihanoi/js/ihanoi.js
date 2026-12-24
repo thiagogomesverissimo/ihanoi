@@ -186,6 +186,8 @@ function desenhaBotoes () {
   botoes.style.left =  "80px"; // posicionamento dos botoes "Reiniciar | Resolver | Automatico | 1 disco | ... | 6 discos"
   botoes.style.top  = "490px";
   botoes.innerHTML = strBotoes;
+  if (isExercise) // em exercicio, o aluno NAO pode usar a resolucao automatica (os botoes sao recriados a cada reinicio)
+    document.getElementById("automatico").style.display = "none";
   }
 //L final
 

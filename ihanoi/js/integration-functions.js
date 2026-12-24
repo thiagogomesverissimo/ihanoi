@@ -104,7 +104,7 @@ function getEvaluation () {
 
 // getEvaluation(): topoHasteB=2, topoHasteC=-1, nota=0 :: 4
 // getEvaluation(): topoHasteB=-1, topoHasteC=2, nota=0 :: 2 minimo=0 contador=7 0
-alert("getEvaluation(): topoHasteB=" + topoHasteB + ", topoHasteC=" + topoHasteC + ", nota="+nota + " :: " + aux + " minimo="+minimo+" contador="+contador+" "+(minimo/contador));
+    //D alert("getEvaluation(): topoHasteB=" + topoHasteB + ", topoHasteC=" + topoHasteC + ", nota="+nota + " :: " + aux + " minimo="+minimo+" contador="+contador+" "+(minimo/contador));
     // A chamada do metodo abaixo e obrigatoria!
     // Observe que a chamada parte do iLM para o iTarefa
     //D alert("nota="+nota+"\n"+msg);
@@ -244,7 +244,7 @@ function sleep (milliseconds) {
 function teacherAutoEval (data) {
   var nDiscos0;
   nDiscos0 = nDiscos;
-  alert("integration-functions.js: teacherAutoEval(.): " + data);
+  //D alert("integration-functions.js: teacherAutoEval(.): " + data);
   // processar conteudo de INH
   decodificaArquivo(data);
   }
